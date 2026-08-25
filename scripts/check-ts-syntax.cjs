@@ -1,0 +1,4 @@
+const fs=require('fs'); const path=require('path'); const ts=require('/opt/nvm/versions/node/v22.16.0/lib/node_modules/typescript/lib/typescript.js');
+const root=path.resolve(__dirname,'../src'); let files=[]; function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name); if(e.isDirectory())walk(p); else if(/\.tsx?$/.test(e.name))files.push(p)}} walk(root);
+let errors=[]; for(const f of files){const src=fs.readFileSync(f,'utf8'); const ext=ts.JsxEmit.ReactJSX; const r=ts.transpileModule(src,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,jsx:ext},reportDiagnostics:true,fileName:f}); for(const d of r.diagnostics||[]){if(d.category===ts.DiagnosticCategory.Error){errors.push(`${f}: ${ts.flattenDiagnosticMessageText(d.messageText,' ')}`)}}}
+if(errors.length){console.error(errors.join('\n')); process.exit(1)} console.log(`OK: ${files.length} arquivos TS/TSX sem erros sintáticos de transpile.`)

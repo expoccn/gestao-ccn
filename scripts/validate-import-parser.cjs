@@ -1,0 +1,21 @@
+const fs = require('fs');
+const path = require('path');
+const Module = require('module');
+process.env.NODE_PATH = ['/opt/nvm/versions/node/v22.16.0/lib/node_modules/pptxgenjs/node_modules', process.env.NODE_PATH || ''].filter(Boolean).join(path.delimiter);
+Module._initPaths();
+const ts = require('/opt/nvm/versions/node/v22.16.0/lib/node_modules/typescript/lib/typescript.js');
+const srcPath = path.resolve(__dirname, '../src/lib/importCcnZip.ts');
+const source = fs.readFileSync(srcPath, 'utf8');
+const transpiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } });
+const tmp = path.resolve('/tmp/ccn-import-parser-test.cjs');
+fs.writeFileSync(tmp, transpiled.outputText);
+const { parseCcnZip } = require(tmp);
+(async()=>{
+  const zipPath='/mnt/data/PainelUnificado_JSX.zip';
+  const data=fs.readFileSync(zipPath);
+  const blob = new Blob([data], {type:'application/zip'});
+  Object.defineProperty(blob, 'name', {value:'PainelUnificado_JSX.zip'});
+  const result=await parseCcnZip(blob);
+  const output={source:result.payload.source,metrics:result.metrics,warnings:result.warnings,months:result.payload.faturamento.months,carteira_rows:{'2026':result.payload.carteiraData['2026'].rows.length,'2027':result.payload.carteiraData['2027'].rows.length}};
+  console.log(JSON.stringify(output,null,2));
+})().catch(e=>{console.error(e);process.exit(1)});

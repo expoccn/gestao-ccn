@@ -1,0 +1,41 @@
+{
+  "source": {
+    "filename": "PainelUnificado_JSX.zip",
+    "file_size": 161212,
+    "file_sha256": "460633a23068453338df32ef33889d22c7af581f9247b7267aceb79cea20eb84",
+    "dashboard_entry": "jsx_export/Dashboard.jsx",
+    "faturamento_entry": "jsx_export/faturamentoHtml.js"
+  },
+  "metrics": {
+    "pac_projects": 213,
+    "pac_completed": 104,
+    "pac_coordinators": 9,
+    "realized_total": 22242450.09,
+    "carteira_2026": 13953055,
+    "carteira_2027": 9821007,
+    "null_margin_projects": 30
+  },
+  "warnings": [
+    "Carteira 2026: soma das linhas difere do total declarado em R$ 5,00.",
+    "Carteira 2027: soma das linhas difere do total declarado em -R$ 2,00.",
+    "30 projetos PAC estão sem margem % atual; esses valores serão preservados como N/D."
+  ],
+  "months": [
+    "jan",
+    "fev",
+    "mar",
+    "abr",
+    "mai",
+    "jun",
+    "jul",
+    "ago",
+    "set",
+    "out",
+    "nov",
+    "dez"
+  ],
+  "carteira_rows": {
+    "2026": 5,
+    "2027": 12
+  }
+}
